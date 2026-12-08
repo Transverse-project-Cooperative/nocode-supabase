@@ -1,0 +1,12 @@
+{
+  "name": "nocode-supabase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:db": "node scripts/test-db.mjs",
+    "test:api": "deno test --config supabase/functions/deno.json --allow-env supabase/functions/_tests/"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

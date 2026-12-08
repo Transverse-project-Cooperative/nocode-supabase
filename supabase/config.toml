@@ -1,0 +1,13 @@
+project_id = "plghltdifavegrxdeons"
+
+[functions.breweries]
+verify_jwt = false
+
+[functions.suppliers]
+verify_jwt = false
+
+[functions.articles]
+verify_jwt = false
+
+[functions.tariffs]
+verify_jwt = false
