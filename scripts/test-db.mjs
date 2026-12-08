@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 
 const db = new PGlite();
 for (const f of fs.readdirSync("supabase/migrations").sort()) {
+  if (f.includes("webhook_n8n")) continue; // pg_net et Vault n'existent pas dans PGlite
   await db.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
 }
 await db.exec(fs.readFileSync("supabase/seed.sql", "utf8"));

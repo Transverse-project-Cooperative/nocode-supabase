@@ -13,7 +13,7 @@
       "webhookId": "6f0c9a52-3a8e-4d6e-9c1b-5e1a7c2d4b90",
       "parameters": {
         "httpMethod": "POST",
-        "path": "pst1-new-tariff",
+        "path": "newTariff",
         "responseMode": "onReceived",
         "responseCode": 204,
         "options": {}

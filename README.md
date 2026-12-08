@@ -42,11 +42,13 @@ La CI GitHub lance les deux à chaque PR.
 
 ## Mettre en ligne
 
-1. **Secrets du dépôt** : `SUPABASE_ACCESS_TOKEN` et `SUPABASE_DB_PASSWORD`, puis la variable `DEPLOY_ENABLED=true`. Ensuite, chaque push sur `main` applique les migrations et déploie les fonctions.
-2. **Clé de l'équipe Tech Lead** : `supabase secrets set TECHLEAD_API_KEY=<clé>`, puis la leur transmettre en privé (jamais dans le dépôt ni sur Notion).
-3. **Données de test** : coller `supabase/seed.sql` dans l'éditeur SQL de Supabase (une seule fois).
-4. **n8n** (`https://shask.up.railway.app`) : le workflow est déjà importé et actif. Ses réglages sont dans le nœud « Config » (adresse et clé de notre API, secret Supabase → n8n, adresse de l'API Tech Lead, secret HMAC partagé). Dans le dépôt, ces valeurs restent à `A_RENSEIGNER` : les vraies ne sont que dans n8n.
-5. **Supabase → n8n** : dans Database › Webhooks, un webhook sur la table `tariffs` (Insert et Update), en POST vers `https://shask.up.railway.app/webhook/pst1-new-tariff`, avec l'en-tête `x-webhook-secret` égal à `SUPABASE_WEBHOOK_SECRET` du nœud Config. Sans ce secret, n8n ignore l'appel.
+C'est automatique : chaque push sur `main` passe les tests, applique les migrations nouvelles (`scripts/deploy-migrations.mjs`, par l'API de gestion Supabase) et redéploie les Edge Functions. Il faut le secret GitHub `SUPABASE_ACCESS_TOKEN` et la variable `DEPLOY_ENABLED=true` (déjà en place).
+
+Réglages faits une fois, hors du dépôt :
+- **Supabase** : secret d'Edge Function `TECHLEAD_API_KEY` (la clé donnée aux Tech Lead) et secret Vault `n8n_webhook_secret`. Les données de test sont chargées (`node scripts/deploy-migrations.mjs --seed` ne les recharge pas si elles existent).
+- **n8n** (`https://shask.up.railway.app`) : workflow « PST1 · Webhook newTariff vers Tech Lead », réglages dans son nœud « Config ». Dans le dépôt, les valeurs secrètes restent à `A_RENSEIGNER`.
+- **Supabase → n8n** : un déclencheur sur `tariffs` appelle `https://shask.up.railway.app/webhook/newTariff` avec l'en-tête `x-webhook-secret`. n8n ignore l'appel si le secret est faux.
+- **Test sans l'API Tech Lead** : le workflow `n8n/test-techlead-receiver.json` joue le rôle de Tech Lead et vérifie la signature. Tant que leur adresse n'est pas connue, `TECHLEAD_API_URL` pointe sur lui.
 
 ## Webhook newTariff
 

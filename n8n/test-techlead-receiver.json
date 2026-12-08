@@ -1,0 +1,218 @@
+{
+  "name": "PST1 · Test : Tech Lead simulé (vérifie la signature newTariff)",
+  "nodes": [
+    {
+      "id": "r1",
+      "name": "Reçoit newTariff",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9b2e4f10-7c3a-4e8d-a1b5-2f6c8d0e3a71",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pst1-test-techlead/webhooks/new-tariff",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "r2",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s0",
+              "name": "TECHLEAD_WEBHOOK_SECRET",
+              "value": "A_RENSEIGNER",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "r3",
+      "name": "Préparer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Recalcule ce que Tech Lead doit vérifier : X-Timestamp + \".\" + corps\nconst h = $('Reçoit newTariff').first().json.headers;\nconst body = $('Reçoit newTariff').first().json.body;\nconst ts = h['x-timestamp'];\nconst age = Math.abs(Date.now() / 1000 - Number(ts));\nreturn [{ json: { toSign: ts + '.' + JSON.stringify(body), received: h['x-signature'], age, tariffId: body.id } }];"
+      }
+    },
+    {
+      "id": "r4",
+      "name": "HMAC-SHA256",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.toSign }}",
+        "dataPropertyName": "expected",
+        "secret": "={{ $('Config').first().json.TECHLEAD_WEBHOOK_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "r5",
+      "name": "Signature valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "v1",
+              "leftValue": "={{ 'sha256=' + $json.expected }}",
+              "rightValue": "={{ $json.received }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "v2",
+              "leftValue": "={{ $json.age }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "r6",
+      "name": "204 Reçu",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -80
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 204
+        }
+      }
+    },
+    {
+      "id": "r7",
+      "name": "401 Signature refusée",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"code\":\"UNAUTHORIZED\",\"message\":\"Signature invalide ou trop ancienne\"}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Reçoit newTariff": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Préparer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer": {
+      "main": [
+        [
+          {
+            "node": "HMAC-SHA256",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HMAC-SHA256": {
+      "main": [
+        [
+          {
+            "node": "Signature valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature valide ?": {
+      "main": [
+        [
+          {
+            "node": "204 Reçu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "401 Signature refusée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
