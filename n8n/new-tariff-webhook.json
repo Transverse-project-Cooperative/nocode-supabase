@@ -2,7 +2,7 @@
   "name": "PST1 · Webhook newTariff vers Tech Lead",
   "nodes": [
     {
-      "id": "1",
+      "id": "n1",
       "name": "Supabase : tarif modifié",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -10,45 +10,116 @@
         0,
         0
       ],
-      "webhookId": "pst1-new-tariff",
+      "webhookId": "6f0c9a52-3a8e-4d6e-9c1b-5e1a7c2d4b90",
       "parameters": {
         "httpMethod": "POST",
         "path": "pst1-new-tariff",
-        "authentication": "headerAuth",
         "responseMode": "onReceived",
         "responseCode": 204,
         "options": {}
-      },
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "",
-          "name": "Supabase → n8n (secret du webhook)"
-        }
       }
     },
     {
-      "id": "2",
+      "id": "n2",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "NOCODE_API_URL",
+              "value": "https://plghltdifavegrxdeons.supabase.co/functions/v1",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "NOCODE_API_KEY",
+              "value": "A_RENSEIGNER",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "SUPABASE_WEBHOOK_SECRET",
+              "value": "A_RENSEIGNER",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "TECHLEAD_API_URL",
+              "value": "A_RENSEIGNER",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "TECHLEAD_WEBHOOK_SECRET",
+              "value": "A_RENSEIGNER",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Vient bien de Supabase ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Supabase : tarif modifié').first().json.headers['x-webhook-secret'] }}",
+              "rightValue": "={{ $('Config').first().json.SUPABASE_WEBHOOK_SECRET }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n4",
       "name": "Lire le tarif dans notre API",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        240,
+        660,
         0
       ],
       "parameters": {
-        "url": "https://plghltdifavegrxdeons.supabase.co/functions/v1/tariffs",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
+        "url": "={{ $('Config').first().json.NOCODE_API_URL }}/tariffs",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
             {
               "name": "updatedSince",
-              "value": "={{ new Date(new Date($json.body.record.updated_at).getTime() - 1000).toISOString() }}"
+              "value": "={{ new Date(new Date($('Supabase : tarif modifié').first().json.body.record.updated_at).getTime() - 1000).toISOString() }}"
             },
             {
               "name": "articleId",
-              "value": "={{ $json.body.record.article_id }}"
+              "value": "={{ $('Supabase : tarif modifié').first().json.body.record.article_id }}"
             },
             {
               "name": "limit",
@@ -56,22 +127,25 @@
             }
           ]
         },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $('Config').first().json.NOCODE_API_KEY }}"
+            }
+          ]
+        },
         "options": {}
-      },
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "",
-          "name": "API NoCode (X-API-Key)"
-        }
       }
     },
     {
-      "id": "3",
+      "id": "n5",
       "name": "Garder ce tarif",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        480,
+        880,
         0
       ],
       "parameters": {
@@ -79,37 +153,55 @@
       }
     },
     {
-      "id": "4",
-      "name": "Signer",
+      "id": "n6",
+      "name": "Préparer la signature",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        720,
+        1100,
         0
       ],
       "parameters": {
-        "jsCode": "// Signe le tarif comme le prévoit le contrat : HMAC-SHA256(secret, X-Timestamp + \".\" + corps brut)\nconst crypto = require('crypto');\nconst secret = $vars.TECHLEAD_WEBHOOK_SECRET;\nif (!secret) throw new Error('Variable TECHLEAD_WEBHOOK_SECRET absente');\nreturn $input.all().map((item) => {\n  const tariff = item.json.tariff;\n  const attempt = (item.json.attempt ?? 0) + 1;\n  const body = JSON.stringify(tariff);\n  const timestamp = Math.floor(Date.now() / 1000).toString();\n  const signature = 'sha256=' + crypto.createHmac('sha256', secret).update(timestamp + '.' + body).digest('hex');\n  return { json: { tariff, attempt, body, timestamp, signature } };\n});"
+        "jsCode": "// Prépare la signature du contrat : HMAC-SHA256(secret, X-Timestamp + \".\" + corps brut)\nreturn $input.all().map((item) => {\n  const tariff = item.json.tariff;\n  const attempt = (item.json.attempt ?? 0) + 1;\n  const body = JSON.stringify(tariff);\n  const timestamp = Math.floor(Date.now() / 1000).toString();\n  return { json: { tariff, attempt, body, timestamp, toSign: timestamp + '.' + body } };\n});"
       }
     },
     {
-      "id": "5",
+      "id": "n7",
+      "name": "HMAC-SHA256",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.toSign }}",
+        "dataPropertyName": "signatureHex",
+        "secret": "={{ $('Config').first().json.TECHLEAD_WEBHOOK_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "n8",
       "name": "Envoyer à Tech Lead",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
+        1540,
         0
       ],
       "onError": "continueErrorOutput",
       "parameters": {
         "method": "POST",
-        "url": "={{ $vars.TECHLEAD_API_URL }}/webhooks/new-tariff",
+        "url": "={{ $('Config').first().json.TECHLEAD_API_URL }}/webhooks/new-tariff",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "X-Signature",
-              "value": "={{ $json.signature }}"
+              "value": "={{ 'sha256=' + $json.signatureHex }}"
             },
             {
               "name": "X-Timestamp",
@@ -127,13 +219,13 @@
       }
     },
     {
-      "id": "6",
+      "id": "n9",
       "name": "Encore un essai ?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1200,
-        120
+        1760,
+        140
       ],
       "parameters": {
         "conditions": {
@@ -145,7 +237,7 @@
           "conditions": [
             {
               "id": "c1",
-              "leftValue": "={{ $('Signer').item.json.attempt }}",
+              "leftValue": "={{ $('HMAC-SHA256').item.json.attempt }}",
               "rightValue": 4,
               "operator": {
                 "type": "number",
@@ -158,46 +250,46 @@
       }
     },
     {
-      "id": "7",
+      "id": "n10",
       "name": "Attendre 1, 5 ou 30 min",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1440,
+        1980,
         60
       ],
       "parameters": {
         "resume": "timeInterval",
-        "amount": "={{ [1, 5, 30][$('Signer').item.json.attempt - 1] }}",
+        "amount": "={{ [1, 5, 30][$('HMAC-SHA256').item.json.attempt - 1] }}",
         "unit": "minutes"
       }
     },
     {
-      "id": "8",
+      "id": "n11",
       "name": "Remettre le tarif",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        2200,
         60
       ],
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{ { tariff: $('Signer').item.json.tariff, attempt: $('Signer').item.json.attempt } }}",
+        "jsonOutput": "={{ { tariff: $('HMAC-SHA256').item.json.tariff, attempt: $('HMAC-SHA256').item.json.attempt } }}",
         "options": {}
       }
     },
     {
-      "id": "9",
+      "id": "n12",
       "name": "Échec après 3 relances",
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1440,
-        240
+        1980,
+        260
       ],
       "parameters": {
-        "errorMessage": "={{ 'Webhook newTariff refusé pour ' + $('Signer').item.json.tariff.id + ' : rattrapé par la copie de nuit' }}"
+        "errorMessage": "={{ 'Webhook newTariff refusé pour ' + $('HMAC-SHA256').item.json.tariff.id + ', rattrapé par la copie de nuit' }}"
       }
     }
   ],
@@ -206,11 +298,34 @@
       "main": [
         [
           {
-            "node": "Lire le tarif dans notre API",
+            "node": "Config",
             "type": "main",
             "index": 0
           }
         ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Vient bien de Supabase ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vient bien de Supabase ?": {
+      "main": [
+        [
+          {
+            "node": "Lire le tarif dans notre API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     },
     "Lire le tarif dans notre API": {
@@ -228,14 +343,25 @@
       "main": [
         [
           {
-            "node": "Signer",
+            "node": "Préparer la signature",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Signer": {
+    "Préparer la signature": {
+      "main": [
+        [
+          {
+            "node": "HMAC-SHA256",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HMAC-SHA256": {
       "main": [
         [
           {
@@ -291,7 +417,7 @@
       "main": [
         [
           {
-            "node": "Signer",
+            "node": "Préparer la signature",
             "type": "main",
             "index": 0
           }

@@ -45,12 +45,8 @@ La CI GitHub lance les deux à chaque PR.
 1. **Secrets du dépôt** : `SUPABASE_ACCESS_TOKEN` et `SUPABASE_DB_PASSWORD`, puis la variable `DEPLOY_ENABLED=true`. Ensuite, chaque push sur `main` applique les migrations et déploie les fonctions.
 2. **Clé de l'équipe Tech Lead** : `supabase secrets set TECHLEAD_API_KEY=<clé>`, puis la leur transmettre en privé (jamais dans le dépôt ni sur Notion).
 3. **Données de test** : coller `supabase/seed.sql` dans l'éditeur SQL de Supabase (une seule fois).
-4. **n8n** :
-   - importer `n8n/new-tariff-webhook.json` ;
-   - créer deux identifiants « Header Auth » : `API NoCode (X-API-Key)` avec la clé ci-dessus, et `Supabase → n8n (secret du webhook)` avec un secret au choix ;
-   - créer les variables `TECHLEAD_API_URL` (adresse de leur API, sans `/` final) et `TECHLEAD_WEBHOOK_SECRET` (secret partagé avec eux) ;
-   - activer le workflow.
-5. **Supabase → n8n** : dans Database › Webhooks, un webhook sur la table `tariffs` (Insert et Update), en POST vers l'URL de production du nœud « Supabase : tarif modifié », avec l'en-tête choisi au point 4.
+4. **n8n** (`https://shask.up.railway.app`) : le workflow est déjà importé et actif. Ses réglages sont dans le nœud « Config » (adresse et clé de notre API, secret Supabase → n8n, adresse de l'API Tech Lead, secret HMAC partagé). Dans le dépôt, ces valeurs restent à `A_RENSEIGNER` : les vraies ne sont que dans n8n.
+5. **Supabase → n8n** : dans Database › Webhooks, un webhook sur la table `tariffs` (Insert et Update), en POST vers `https://shask.up.railway.app/webhook/pst1-new-tariff`, avec l'en-tête `x-webhook-secret` égal à `SUPABASE_WEBHOOK_SECRET` du nœud Config. Sans ce secret, n8n ignore l'appel.
 
 ## Webhook newTariff
 
