@@ -13,7 +13,7 @@
       "webhookId": "9b2e4f10-7c3a-4e8d-a1b5-2f6c8d0e3a71",
       "parameters": {
         "httpMethod": "POST",
-        "path": "pst1-test-techlead/webhooks/new-tariff",
+        "path": "pst1-test-techlead/webhooks/newTariff",
         "responseMode": "responseNode",
         "options": {}
       }

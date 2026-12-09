@@ -19,7 +19,7 @@ Deno.test("bonne clé : la requête passe", async () => {
   assertEquals((await ok(req("/breweries", "cle-de-test"))).status, 200);
 });
 
-Deno.test("autre méthode que GET : 400", async () => {
+Deno.test("méthode non prévue : 400", async () => {
   assertEquals((await ok(req("/breweries", "cle-de-test", "POST"))).status, 400);
 });
 
@@ -45,16 +45,16 @@ Deno.test("updatedSince : date ISO avec fuseau obligatoire", async () => {
   }
 });
 
-Deno.test("tarif : forme du contrat, paliers triés, minimum en objet", () => {
+Deno.test("tarif : forme du contrat, paliers triés, plus de minimum par tarif", () => {
   const row = {
     id: "tar-0001", contract_id: "ctr-1", supplier_id: "sup-1", article_id: "art-1", packaging_id: "pkg-1",
-    unit_price_excl_tax: "28.50", minimum_order_quantity: "1", minimum_order_unit: "palette",
+    unit_price_excl_tax: "28.50",
     tiers: [{ minQuantity: 160, unitPriceExclTax: 25.4 }, { minQuantity: 80, unitPriceExclTax: 26.9 }],
     delivery_lead_time_days: null, effective_date: "2026-12-01", end_date: null, updated_at: "2026-12-08T10:00:00Z",
   };
   const t = toTariff(row);
   assertEquals(t.unitPriceExclTax, 28.5);
-  assertEquals(t.minimumOrder, { quantity: 1, unit: "palette" });
+  assertEquals("minimumOrder" in t, false);
   assertEquals(t.tiers.map((x) => x.minQuantity), [80, 160]);
-  assertEquals(toTariff({ ...row, minimum_order_quantity: null, tiers: null }).minimumOrder, null);
+  assertEquals(toTariff({ ...row, tiers: null }).tiers, []);
 });

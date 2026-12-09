@@ -1,4 +1,4 @@
-// GET /tariffs : tarifs issus d'un contrat signé (contrat 0.4.0)
+// GET /tariffs : tarifs issus d'un contrat signé (contrat 0.8.0)
 import { dateParam, db, failOn, page, paging, serve, updatedSince } from "../_shared/api.ts";
 import { toTariff } from "./tariff.ts";
 

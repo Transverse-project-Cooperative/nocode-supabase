@@ -1,4 +1,4 @@
-// GET /suppliers : fournisseurs retenus (contrat 0.4.0)
+// GET /suppliers : fournisseurs retenus (contrat 0.8.0)
 import { db, failOn, num, page, paging, serve, updatedSince } from "../_shared/api.ts";
 
 serve(async (url) => {
@@ -13,6 +13,8 @@ serve(async (url) => {
     name: s.name,
     categories: s.categories,
     freeShippingThresholdExclTax: num(s.free_shipping_threshold_excl_tax),
+    shippingFeeExclTax: num(s.shipping_fee_excl_tax),
+    minimumOrderExclTax: num(s.minimum_order_excl_tax),
     deliveryLeadTimeDays: s.delivery_lead_time_days,
     paymentTerms: s.payment_terms ?? undefined,
     updatedAt: s.updated_at,

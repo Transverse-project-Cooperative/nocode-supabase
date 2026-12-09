@@ -1,12 +1,22 @@
-// Outils communs aux endpoints du référentiel (contrat d'API 0.4.0).
+// Outils communs aux endpoints NoCode (contrat d'API 0.8.0).
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 
-export type ErrorCode = "INVALID_PARAMETER" | "UNAUTHORIZED" | "NOT_FOUND" | "INTERNAL_ERROR";
+export type ErrorCode =
+  | "INVALID_PARAMETER"
+  | "ORDER_BELOW_MINIMUM"
+  | "UNAUTHORIZED"
+  | "NOT_FOUND"
+  | "CONFLICT"
+  | "SERVICE_UNAVAILABLE"
+  | "INTERNAL_ERROR";
 
 const STATUS: Record<ErrorCode, number> = {
   INVALID_PARAMETER: 400,
+  ORDER_BELOW_MINIMUM: 400,
   UNAUTHORIZED: 401,
   NOT_FOUND: 404,
+  CONFLICT: 409,
+  SERVICE_UNAVAILABLE: 503,
   INTERNAL_ERROR: 500,
 };
 
@@ -22,14 +32,14 @@ export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: HEADERS });
 }
 
-function errorResponse(e: ApiError): Response {
+export function errorResponse(e: ApiError): Response {
   const body: Record<string, unknown> = { code: e.code, message: e.message };
   if (e.details) body.details = e.details;
   return json(body, STATUS[e.code]);
 }
 
 // Comparaison en temps constant, pour ne rien révéler de la clé
-function sameKey(a: string, b: string): boolean {
+export function sameKey(a: string, b: string): boolean {
   const ea = new TextEncoder().encode(a);
   const eb = new TextEncoder().encode(b);
   let diff = ea.length ^ eb.length;
@@ -96,23 +106,31 @@ export function page<T>(data: T[], p: Paging, total: number | null) {
 
 export const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
-// Point d'entrée commun : GET seulement, clé API, erreurs au format du contrat
-export function handle(handler: (url: URL) => Promise<Response>) {
+export type Handler = (url: URL, req: Request) => Promise<Response>;
+
+// Point d'entrée commun : méthodes permises (GET par défaut), clé API, erreurs au format du contrat
+export function handle(handler: Handler, methods: string[] = ["GET"]) {
   return async (req: Request): Promise<Response> => {
     try {
-      if (req.method !== "GET") throw new ApiError("INVALID_PARAMETER", "Seule la méthode GET est acceptée");
+      if (!methods.includes(req.method)) {
+        throw new ApiError("INVALID_PARAMETER", `Méthode acceptée : ${methods.join(", ")}`);
+      }
       checkApiKey(req);
-      return await handler(new URL(req.url));
+      return await handler(new URL(req.url), req);
     } catch (e) {
-      if (e instanceof ApiError) return errorResponse(e);
-      console.error(e);
-      return errorResponse(new ApiError("INTERNAL_ERROR", "Erreur interne"));
+      return fromError(e);
     }
   };
 }
 
-export function serve(handler: (url: URL) => Promise<Response>) {
-  Deno.serve(handle(handler));
+export function fromError(e: unknown): Response {
+  if (e instanceof ApiError) return errorResponse(e);
+  console.error(e);
+  return errorResponse(new ApiError("INTERNAL_ERROR", "Erreur interne"));
+}
+
+export function serve(handler: Handler, methods?: string[]) {
+  Deno.serve(handle(handler, methods));
 }
 
 export function failOn(error: { message: string } | null) {

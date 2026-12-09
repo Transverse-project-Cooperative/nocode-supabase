@@ -195,7 +195,7 @@
       "onError": "continueErrorOutput",
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Config').first().json.TECHLEAD_API_URL }}/webhooks/new-tariff",
+        "url": "={{ $('Config').first().json.TECHLEAD_API_URL }}/webhooks/newTariff",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

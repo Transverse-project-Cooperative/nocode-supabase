@@ -1,4 +1,4 @@
-// GET /articles : articles, unité de base et conditionnements (contrat 0.4.0)
+// GET /articles : articles, unité de base et conditionnements (contrat 0.8.0)
 import { db, failOn, num, page, paging, serve, updatedSince } from "../_shared/api.ts";
 
 serve(async (url) => {
@@ -25,7 +25,6 @@ serve(async (url) => {
         quantity: num(k.quantity),
         barcode: k.barcode,
       })),
-    supplierId: a.supplier_id,
     updatedAt: a.updated_at,
   })), p, count));
 });

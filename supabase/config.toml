@@ -11,3 +11,9 @@ verify_jwt = false
 
 [functions.tariffs]
 verify_jwt = false
+
+[functions.orders]
+verify_jwt = false
+
+[functions.deliveryUpdated]
+verify_jwt = false
