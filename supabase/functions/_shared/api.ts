@@ -48,10 +48,11 @@ export function sameKey(a: string, b: string): boolean {
 }
 
 function checkApiKey(req: Request) {
-  const expected = Deno.env.get("TECHLEAD_API_KEY");
+  // Une clé par appelant : Tech Lead et notre n8n, chacune changeable sans casser l'autre
+  const keys = [Deno.env.get("TECHLEAD_API_KEY"), Deno.env.get("N8N_API_KEY")].filter((k): k is string => !!k);
   const given = req.headers.get("x-api-key");
-  if (!expected) throw new ApiError("INTERNAL_ERROR", "Clé API non configurée côté serveur");
-  if (!given || !sameKey(given, expected)) throw new ApiError("UNAUTHORIZED", "Clé API absente ou invalide");
+  if (keys.length === 0) throw new ApiError("INTERNAL_ERROR", "Clé API non configurée côté serveur");
+  if (!given || !keys.some((k) => sameKey(given, k))) throw new ApiError("UNAUTHORIZED", "Clé API absente ou invalide");
 }
 
 export interface Paging { page: number; limit: number; from: number; to: number }

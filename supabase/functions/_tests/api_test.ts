@@ -3,6 +3,7 @@ import { handle, paging, updatedSince } from "../_shared/api.ts";
 import { toTariff } from "../tariffs/tariff.ts";
 
 Deno.env.set("TECHLEAD_API_KEY", "cle-de-test");
+Deno.env.set("N8N_API_KEY", "cle-n8n");
 const ok = handle((url) => Promise.resolve(Response.json({ path: url.pathname })));
 const req = (path: string, key?: string, method = "GET") =>
   new Request("http://x" + path, { method, headers: key ? { "X-API-Key": key } : {} });
@@ -57,4 +58,8 @@ Deno.test("tarif : forme du contrat, paliers triés, plus de minimum par tarif",
   assertEquals("minimumOrder" in t, false);
   assertEquals(t.tiers.map((x) => x.minQuantity), [80, 160]);
   assertEquals(toTariff({ ...row, tiers: null }).tiers, []);
+});
+
+Deno.test("la clé de notre n8n est acceptée aussi", async () => {
+  assertEquals((await ok(req("/breweries", "cle-n8n"))).status, 200);
 });

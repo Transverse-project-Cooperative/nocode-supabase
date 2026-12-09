@@ -57,7 +57,7 @@ La CI GitHub lance les deux à chaque PR.
 C'est automatique : chaque push sur `main` passe les tests, applique les migrations nouvelles (`scripts/deploy-migrations.mjs`, par l'API de gestion Supabase) et redéploie les Edge Functions. Il faut le secret GitHub `SUPABASE_ACCESS_TOKEN` et la variable `DEPLOY_ENABLED=true` (déjà en place).
 
 Réglages faits une fois, hors du dépôt :
-- **Supabase** : secrets d'Edge Function `TECHLEAD_API_KEY` (la clé donnée aux Tech Lead) et `DELIVERY_WEBHOOK_SECRET` (secret de deliveryUpdated, choisi par Tech Lead ; tant qu'il manque, le webhook répond 503), secret Vault `n8n_webhook_secret`. Les données de test sont chargées (`node scripts/deploy-migrations.mjs --seed` ne les recharge pas si elles existent).
+- **Supabase** : secrets d'Edge Function `TECHLEAD_API_KEY` (la clé donnée aux Tech Lead), `N8N_API_KEY` (la clé de notre n8n, nœud « Config ») et `DELIVERY_WEBHOOK_SECRET` (secret de deliveryUpdated, choisi par Tech Lead ; tant qu'il manque, le webhook répond 503), secret Vault `n8n_webhook_secret`. Les données de test sont chargées (`node scripts/deploy-migrations.mjs --seed` ne les recharge pas si elles existent).
 - **n8n** (`https://cooperative.up.railway.app`) : workflow « PST1 · Webhook newTariff vers Tech Lead », réglages dans son nœud « Config ». Dans le dépôt, les valeurs secrètes restent à `A_RENSEIGNER`.
 - **Supabase → n8n** : un déclencheur sur `tariffs` appelle `https://cooperative.up.railway.app/webhook/newTariff` avec l'en-tête `x-webhook-secret`. n8n ignore l'appel si le secret est faux.
 - **Test sans l'API Tech Lead** : le workflow `n8n/test-techlead-receiver.json` joue le rôle de Tech Lead et vérifie la signature. Tant que leur adresse n'est pas connue, `TECHLEAD_API_URL` pointe sur lui.
