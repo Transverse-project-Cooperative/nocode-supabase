@@ -31,6 +31,7 @@ supabase/migrations/   tables, déclencheurs, vue des tarifs signés
 supabase/seed.sql      données de test : 20 brasseries, 10 fournisseurs, 30 articles, 33 tarifs dont 3 articles chez deux centrales (noms inventés)
 supabase/functions/    une Edge Function par endpoint, outils communs dans _shared, tests dans _tests
 n8n/                   workflow du webhook newTariff, à importer dans n8n
+n8n/camvs-chatbot/     workflows d'un autre projet (chatbot CAMVS), sans lien avec la coopérative
 scripts/test-db.mjs    rejoue la migration dans un Postgres en mémoire et vérifie les règles
 ```
 

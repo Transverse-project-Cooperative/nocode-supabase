@@ -1,0 +1,464 @@
+{
+  "name": "CAMVS chatbot · Chat par QR code (4 escales)",
+  "nodes": [
+    {
+      "id": "trig-halte-jeumont",
+      "name": "QR Halte nautique de Jeumont",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a01",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Bienvenue : Halte nautique de Jeumont.\nJe suis un assistant à intelligence artificielle. Je réponds seulement avec les informations validées par la CAMVS.\nWelcome! You can write in English. · Welkom! U kunt in het Nederlands schrijven.",
+        "options": {
+          "title": "Escales Sambre",
+          "subtitle": "Halte nautique de Jeumont",
+          "inputPlaceholder": "Posez votre question · Ask · Stel uw vraag",
+          "loadPreviousSession": "notSupported",
+          "responseMode": "lastNode",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n:root {\n  --chat--color--primary: #ff7800;\n  --chat--color--primary-shade-50: #e66c00;\n  --chat--color--primary--shade-100: #cc6000;\n  --chat--color--secondary: #573d85;\n  --chat--color-secondary-shade-50: #4a3372;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f6f3fa;\n  --chat--color-light-shade-50: #ece6f4;\n  --chat--color-light-shade-100: #d9cfe8;\n  --chat--color-medium: #d2d4d9;\n  --chat--color-dark: #220055;\n  --chat--color-disabled: #8a8597;\n  --chat--color-typing: #573d85;\n  --chat--font-family: 'Poppins', system-ui, sans-serif;\n  --chat--border-radius: 18px;\n  --chat--header--background: #573d85;\n  --chat--header--color: #ffffff;\n  --chat--heading--font-size: 1.35em;\n  --chat--subtitle--font-size: 0.95em;\n  --chat--message--font-size: 1rem;\n  --chat--message-line-height: 1.55;\n  --chat--message--bot--background: #ffffff;\n  --chat--message--bot--color: #220055;\n  --chat--message--bot--border: 1px solid #ece6f4;\n  --chat--message--user--background: #573d85;\n  --chat--message--user--color: #ffffff;\n  --chat--input--send--button--color: #ff7800;\n  --chat--toggle--background: #ff7800;\n}\n.chat-layout .chat-header p { opacity: .9; }\n.chat-message-markdown a { color: #573d85; font-weight: 600; }"
+        }
+      }
+    },
+    {
+      "id": "set-halte-jeumont",
+      "name": "Lieu halte-jeumont",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1-0",
+              "name": "poiId",
+              "value": "halte-jeumont",
+              "type": "string"
+            },
+            {
+              "id": "a2-0",
+              "name": "sessionId",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "a3-0",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-ecluse-1",
+      "name": "QR Écluse n°1 de Solre-sur-Sambre",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a02",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Bienvenue : Écluse n°1 de Solre-sur-Sambre.\nJe suis un assistant à intelligence artificielle. Je réponds seulement avec les informations validées par la CAMVS.\nWelcome! You can write in English. · Welkom! U kunt in het Nederlands schrijven.",
+        "options": {
+          "title": "Escales Sambre",
+          "subtitle": "Écluse n°1 de Solre-sur-Sambre",
+          "inputPlaceholder": "Posez votre question · Ask · Stel uw vraag",
+          "loadPreviousSession": "notSupported",
+          "responseMode": "lastNode",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n:root {\n  --chat--color--primary: #ff7800;\n  --chat--color--primary-shade-50: #e66c00;\n  --chat--color--primary--shade-100: #cc6000;\n  --chat--color--secondary: #573d85;\n  --chat--color-secondary-shade-50: #4a3372;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f6f3fa;\n  --chat--color-light-shade-50: #ece6f4;\n  --chat--color-light-shade-100: #d9cfe8;\n  --chat--color-medium: #d2d4d9;\n  --chat--color-dark: #220055;\n  --chat--color-disabled: #8a8597;\n  --chat--color-typing: #573d85;\n  --chat--font-family: 'Poppins', system-ui, sans-serif;\n  --chat--border-radius: 18px;\n  --chat--header--background: #573d85;\n  --chat--header--color: #ffffff;\n  --chat--heading--font-size: 1.35em;\n  --chat--subtitle--font-size: 0.95em;\n  --chat--message--font-size: 1rem;\n  --chat--message-line-height: 1.55;\n  --chat--message--bot--background: #ffffff;\n  --chat--message--bot--color: #220055;\n  --chat--message--bot--border: 1px solid #ece6f4;\n  --chat--message--user--background: #573d85;\n  --chat--message--user--color: #ffffff;\n  --chat--input--send--button--color: #ff7800;\n  --chat--toggle--background: #ff7800;\n}\n.chat-layout .chat-header p { opacity: .9; }\n.chat-message-markdown a { color: #573d85; font-weight: 600; }"
+        }
+      }
+    },
+    {
+      "id": "set-ecluse-1",
+      "name": "Lieu ecluse-1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1-1",
+              "name": "poiId",
+              "value": "ecluse-1",
+              "type": "string"
+            },
+            {
+              "id": "a2-1",
+              "name": "sessionId",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "a3-1",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-chateau-solre",
+      "name": "QR Château de Solre-sur-Sambre",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a03",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Bienvenue : Château de Solre-sur-Sambre.\nJe suis un assistant à intelligence artificielle. Je réponds seulement avec les informations validées par la CAMVS.\nWelcome! You can write in English. · Welkom! U kunt in het Nederlands schrijven.",
+        "options": {
+          "title": "Escales Sambre",
+          "subtitle": "Château de Solre-sur-Sambre",
+          "inputPlaceholder": "Posez votre question · Ask · Stel uw vraag",
+          "loadPreviousSession": "notSupported",
+          "responseMode": "lastNode",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n:root {\n  --chat--color--primary: #ff7800;\n  --chat--color--primary-shade-50: #e66c00;\n  --chat--color--primary--shade-100: #cc6000;\n  --chat--color--secondary: #573d85;\n  --chat--color-secondary-shade-50: #4a3372;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f6f3fa;\n  --chat--color-light-shade-50: #ece6f4;\n  --chat--color-light-shade-100: #d9cfe8;\n  --chat--color-medium: #d2d4d9;\n  --chat--color-dark: #220055;\n  --chat--color-disabled: #8a8597;\n  --chat--color-typing: #573d85;\n  --chat--font-family: 'Poppins', system-ui, sans-serif;\n  --chat--border-radius: 18px;\n  --chat--header--background: #573d85;\n  --chat--header--color: #ffffff;\n  --chat--heading--font-size: 1.35em;\n  --chat--subtitle--font-size: 0.95em;\n  --chat--message--font-size: 1rem;\n  --chat--message-line-height: 1.55;\n  --chat--message--bot--background: #ffffff;\n  --chat--message--bot--color: #220055;\n  --chat--message--bot--border: 1px solid #ece6f4;\n  --chat--message--user--background: #573d85;\n  --chat--message--user--color: #ffffff;\n  --chat--input--send--button--color: #ff7800;\n  --chat--toggle--background: #ff7800;\n}\n.chat-layout .chat-header p { opacity: .9; }\n.chat-message-markdown a { color: #573d85; font-weight: 600; }"
+        }
+      }
+    },
+    {
+      "id": "set-chateau-solre",
+      "name": "Lieu chateau-solre",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1-2",
+              "name": "poiId",
+              "value": "chateau-solre",
+              "type": "string"
+            },
+            {
+              "id": "a2-2",
+              "name": "sessionId",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "a3-2",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-sambre",
+      "name": "QR La Sambre",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        600
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a04",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Bienvenue : La Sambre.\nJe suis un assistant à intelligence artificielle. Je réponds seulement avec les informations validées par la CAMVS.\nWelcome! You can write in English. · Welkom! U kunt in het Nederlands schrijven.",
+        "options": {
+          "title": "Escales Sambre",
+          "subtitle": "La Sambre",
+          "inputPlaceholder": "Posez votre question · Ask · Stel uw vraag",
+          "loadPreviousSession": "notSupported",
+          "responseMode": "lastNode",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n:root {\n  --chat--color--primary: #ff7800;\n  --chat--color--primary-shade-50: #e66c00;\n  --chat--color--primary--shade-100: #cc6000;\n  --chat--color--secondary: #573d85;\n  --chat--color-secondary-shade-50: #4a3372;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f6f3fa;\n  --chat--color-light-shade-50: #ece6f4;\n  --chat--color-light-shade-100: #d9cfe8;\n  --chat--color-medium: #d2d4d9;\n  --chat--color-dark: #220055;\n  --chat--color-disabled: #8a8597;\n  --chat--color-typing: #573d85;\n  --chat--font-family: 'Poppins', system-ui, sans-serif;\n  --chat--border-radius: 18px;\n  --chat--header--background: #573d85;\n  --chat--header--color: #ffffff;\n  --chat--heading--font-size: 1.35em;\n  --chat--subtitle--font-size: 0.95em;\n  --chat--message--font-size: 1rem;\n  --chat--message-line-height: 1.55;\n  --chat--message--bot--background: #ffffff;\n  --chat--message--bot--color: #220055;\n  --chat--message--bot--border: 1px solid #ece6f4;\n  --chat--message--user--background: #573d85;\n  --chat--message--user--color: #ffffff;\n  --chat--input--send--button--color: #ff7800;\n  --chat--toggle--background: #ff7800;\n}\n.chat-layout .chat-header p { opacity: .9; }\n.chat-message-markdown a { color: #573d85; font-weight: 600; }"
+        }
+      }
+    },
+    {
+      "id": "set-sambre",
+      "name": "Lieu sambre",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        600
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1-3",
+              "name": "poiId",
+              "value": "sambre",
+              "type": "string"
+            },
+            {
+              "id": "a2-3",
+              "name": "sessionId",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "a3-3",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "session",
+      "name": "Session",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const APP_URL = \"https://escales-sambre-camvs.vercel.app\";\nconst store = $getWorkflowStaticData('global');\nstore.sessions = store.sessions || {};\nconst now = Date.now();\nfor (const [k, v] of Object.entries(store.sessions)) if (now - v.t > 2 * 3600e3) delete store.sessions[k];\n\nconst { sessionId, chatInput, poiId } = $json;\nconst s = store.sessions[sessionId] || { poiId, lang: 'fr', history: [], t: now };\ns.poiId = poiId; // le dernier QR scanné fixe le lieu\ns.t = now;\n\n// Langue : demandée en clair (« EN », « NL », « FR ») ou devinée sur des mots propres à chaque langue.\nconst txt = ' ' + String(chatInput || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ') + ' ';\nconst marks = {\n  fr: [' le ', ' la ', ' les ', ' des ', ' du ', ' une ', ' est ', ' quoi ', ' quel ', ' quelle ', ' ou ', ' combien ', ' pourquoi ', ' je ', ' moi ', ' vous ', ' cette ', ' c est ', ' pour ', ' avec ', ' sur ', ' dans ', ' et '],\n  en: [' the ', ' are ', ' what ', ' where ', ' how ', ' why ', ' which ', ' this ', ' can ', ' you ', ' does ', ' of ', ' and ', ' to ', ' me ', ' for ', ' with '],\n  nl: [' het ', ' een ', ' van ', ' wat ', ' waar ', ' hoe ', ' waarom ', ' welke ', ' deze ', ' kan ', ' ik ', ' mij ', ' jij ', ' u ', ' oud ', ' voor ', ' niet ', ' zijn ', ' lang ', ' ligt ', ' kasteel '],\n};\nconst forced = txt.trim().toUpperCase();\nif (['FR', 'EN', 'NL'].includes(forced)) s.lang = forced.toLowerCase();\nelse {\n  const score = Object.fromEntries(Object.entries(marks).map(([l, m]) => [l, m.filter((w) => txt.includes(w)).length]));\n  const best = Object.entries(score).sort((a, b) => b[1] - a[1]);\n  if (best[0][1] > 0 && best[0][1] > best[1][1]) s.lang = best[0][0];\n}\nstore.sessions[sessionId] = s;\n\nreturn [{ json: {\n  url: APP_URL + '/api/chat',\n  sessionId,\n  forced: ['FR', 'EN', 'NL'].includes(forced),\n  body: { message: chatInput, lang: s.lang, poiId: s.poiId, sessionId, history: s.history.slice(-6) },\n} }];"
+      }
+    },
+    {
+      "id": "if-forced",
+      "name": "Changement de langue ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.forced }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "api",
+      "name": "API Escales Sambre",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        380
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "format",
+      "name": "Réponse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1240,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const req = $('Session').first().json;\nconst store = $getWorkflowStaticData('global');\nconst s = store.sessions[req.sessionId];\nconst ok = { fr: 'Très bien, je continue en français.', en: 'Sure, I will carry on in English.', nl: 'Prima, ik ga verder in het Nederlands.' };\nif (req.forced) return [{ json: { output: ok[s.lang] } }];\n\nconst r = $json;\nconst label = { fr: 'Sources :', en: 'Sources:', nl: 'Bronnen:' }[s.lang];\nconst cites = (r.citations || []).map((c) => (c.url ? '[' + c.label + '](' + c.url + ')' : c.label));\nconst uniq = [...new Set(cites)];\nconst reply = String(r.reply || '').trim();\nconst out = reply + (uniq.length ? '\\n\\n_' + label + ' ' + uniq.join(' · ') + '_' : '');\n\ns.history.push({ role: 'user', content: req.body.message }, { role: 'assistant', content: reply });\ns.history = s.history.slice(-6);\nreturn [{ json: { output: out } }];"
+      }
+    }
+  ],
+  "connections": {
+    "QR Halte nautique de Jeumont": {
+      "main": [
+        [
+          {
+            "node": "Lieu halte-jeumont",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu halte-jeumont": {
+      "main": [
+        [
+          {
+            "node": "Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QR Écluse n°1 de Solre-sur-Sambre": {
+      "main": [
+        [
+          {
+            "node": "Lieu ecluse-1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu ecluse-1": {
+      "main": [
+        [
+          {
+            "node": "Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QR Château de Solre-sur-Sambre": {
+      "main": [
+        [
+          {
+            "node": "Lieu chateau-solre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu chateau-solre": {
+      "main": [
+        [
+          {
+            "node": "Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QR La Sambre": {
+      "main": [
+        [
+          {
+            "node": "Lieu sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu sambre": {
+      "main": [
+        [
+          {
+            "node": "Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Session": {
+      "main": [
+        [
+          {
+            "node": "Changement de langue ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changement de langue ?": {
+      "main": [
+        [
+          {
+            "node": "Réponse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "API Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API Escales Sambre": {
+      "main": [
+        [
+          {
+            "node": "Réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  }
+}
