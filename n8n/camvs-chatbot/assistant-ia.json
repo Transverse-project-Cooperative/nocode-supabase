@@ -1,0 +1,616 @@
+{
+  "name": "CAMVS chatbot · Assistant IA (chat général + 4 QR)",
+  "nodes": [
+    {
+      "id": "trig-general",
+      "name": "Chat · Chat général (site, avant la rando)",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a10",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Bonjour ! Je vous aide à préparer votre balade le long de la Sambre : circuits, durées, niveaux, météo. Hello! Hallo!",
+        "options": {
+          "title": "Escales Sambre · Préparer ma rando",
+          "subtitle": "IA · réponses tirées des seuls documents de l'agglo",
+          "inputPlaceholder": "Votre question…",
+          "loadPreviousSession": "memory",
+          "responseMode": "lastNode",
+          "customCss": ":root{--chat--color-primary:#ff7800;--chat--color-primary-shade-50:#e66c00;--chat--color-primary-shade-100:#cc6000;--chat--color-secondary:#573d85;--chat--color-secondary-shade-50:#4a3372;--chat--color-white:#ffffff;--chat--color-light:#f6f3fa;--chat--color-light-shade-50:#ece6f4;--chat--color-light-shade-100:#d9cfe8;--chat--color-medium:#d9cfe8;--chat--color-dark:#220055;--chat--color-disabled:#8a7fa3;--chat--color-typing:#5b4a78;--chat--border-radius:14px;--chat--header--background:#573d85;--chat--header--color:#ffffff;--chat--message--bot--background:#f6f3fa;--chat--message--bot--color:#220055;--chat--message--user--background:#ff7800;--chat--message--user--color:#220055;--chat--font-family:Poppins,\"Segoe UI\",sans-serif}\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n.chat-message-markdown a{color:#573d85;text-decoration:underline}"
+        }
+      }
+    },
+    {
+      "id": "set-general",
+      "name": "Lieu · general",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-general-1",
+              "name": "poiId",
+              "value": "general",
+              "type": "string"
+            },
+            {
+              "id": "a-general-2",
+              "name": "lieu",
+              "value": "aucun lieu précis : la personne prépare sa randonnée",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-halte-jeumont",
+      "name": "Chat · QR · Halte nautique de Jeumont",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a11",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Bonjour ! Posez-moi vos questions sur ce que vous voyez ici. Hello, ask me anything about this place. Hallo, stel gerust uw vragen.",
+        "options": {
+          "title": "Escales Sambre · Halte nautique de Jeumont",
+          "subtitle": "IA · réponses tirées des seuls documents de l'agglo",
+          "inputPlaceholder": "Votre question…",
+          "loadPreviousSession": "memory",
+          "responseMode": "lastNode",
+          "customCss": ":root{--chat--color-primary:#ff7800;--chat--color-primary-shade-50:#e66c00;--chat--color-primary-shade-100:#cc6000;--chat--color-secondary:#573d85;--chat--color-secondary-shade-50:#4a3372;--chat--color-white:#ffffff;--chat--color-light:#f6f3fa;--chat--color-light-shade-50:#ece6f4;--chat--color-light-shade-100:#d9cfe8;--chat--color-medium:#d9cfe8;--chat--color-dark:#220055;--chat--color-disabled:#8a7fa3;--chat--color-typing:#5b4a78;--chat--border-radius:14px;--chat--header--background:#573d85;--chat--header--color:#ffffff;--chat--message--bot--background:#f6f3fa;--chat--message--bot--color:#220055;--chat--message--user--background:#ff7800;--chat--message--user--color:#220055;--chat--font-family:Poppins,\"Segoe UI\",sans-serif}\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n.chat-message-markdown a{color:#573d85;text-decoration:underline}"
+        }
+      }
+    },
+    {
+      "id": "set-halte-jeumont",
+      "name": "Lieu · halte-jeumont",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        200
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-halte-jeumont-1",
+              "name": "poiId",
+              "value": "halte-jeumont",
+              "type": "string"
+            },
+            {
+              "id": "a-halte-jeumont-2",
+              "name": "lieu",
+              "value": "la halte nautique de Jeumont",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-ecluse-1",
+      "name": "Chat · QR · Écluse n°1",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a12",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Bonjour ! Posez-moi vos questions sur ce que vous voyez ici. Hello, ask me anything about this place. Hallo, stel gerust uw vragen.",
+        "options": {
+          "title": "Escales Sambre · Écluse n°1",
+          "subtitle": "IA · réponses tirées des seuls documents de l'agglo",
+          "inputPlaceholder": "Votre question…",
+          "loadPreviousSession": "memory",
+          "responseMode": "lastNode",
+          "customCss": ":root{--chat--color-primary:#ff7800;--chat--color-primary-shade-50:#e66c00;--chat--color-primary-shade-100:#cc6000;--chat--color-secondary:#573d85;--chat--color-secondary-shade-50:#4a3372;--chat--color-white:#ffffff;--chat--color-light:#f6f3fa;--chat--color-light-shade-50:#ece6f4;--chat--color-light-shade-100:#d9cfe8;--chat--color-medium:#d9cfe8;--chat--color-dark:#220055;--chat--color-disabled:#8a7fa3;--chat--color-typing:#5b4a78;--chat--border-radius:14px;--chat--header--background:#573d85;--chat--header--color:#ffffff;--chat--message--bot--background:#f6f3fa;--chat--message--bot--color:#220055;--chat--message--user--background:#ff7800;--chat--message--user--color:#220055;--chat--font-family:Poppins,\"Segoe UI\",sans-serif}\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n.chat-message-markdown a{color:#573d85;text-decoration:underline}"
+        }
+      }
+    },
+    {
+      "id": "set-ecluse-1",
+      "name": "Lieu · ecluse-1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        400
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-ecluse-1-1",
+              "name": "poiId",
+              "value": "ecluse-1",
+              "type": "string"
+            },
+            {
+              "id": "a-ecluse-1-2",
+              "name": "lieu",
+              "value": "l'écluse n°1 de Solre-sur-Sambre",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-chateau-solre",
+      "name": "Chat · QR · Château de Solre",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        600
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a13",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Bonjour ! Posez-moi vos questions sur ce que vous voyez ici. Hello, ask me anything about this place. Hallo, stel gerust uw vragen.",
+        "options": {
+          "title": "Escales Sambre · Château de Solre-sur-Sambre",
+          "subtitle": "IA · réponses tirées des seuls documents de l'agglo",
+          "inputPlaceholder": "Votre question…",
+          "loadPreviousSession": "memory",
+          "responseMode": "lastNode",
+          "customCss": ":root{--chat--color-primary:#ff7800;--chat--color-primary-shade-50:#e66c00;--chat--color-primary-shade-100:#cc6000;--chat--color-secondary:#573d85;--chat--color-secondary-shade-50:#4a3372;--chat--color-white:#ffffff;--chat--color-light:#f6f3fa;--chat--color-light-shade-50:#ece6f4;--chat--color-light-shade-100:#d9cfe8;--chat--color-medium:#d9cfe8;--chat--color-dark:#220055;--chat--color-disabled:#8a7fa3;--chat--color-typing:#5b4a78;--chat--border-radius:14px;--chat--header--background:#573d85;--chat--header--color:#ffffff;--chat--message--bot--background:#f6f3fa;--chat--message--bot--color:#220055;--chat--message--user--background:#ff7800;--chat--message--user--color:#220055;--chat--font-family:Poppins,\"Segoe UI\",sans-serif}\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n.chat-message-markdown a{color:#573d85;text-decoration:underline}"
+        }
+      }
+    },
+    {
+      "id": "set-chateau-solre",
+      "name": "Lieu · chateau-solre",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        600
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-chateau-solre-1",
+              "name": "poiId",
+              "value": "chateau-solre",
+              "type": "string"
+            },
+            {
+              "id": "a-chateau-solre-2",
+              "name": "lieu",
+              "value": "le château de Solre-sur-Sambre",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "trig-sambre",
+      "name": "Chat · QR · La Sambre",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        800
+      ],
+      "webhookId": "3f6a1c52-6f0e-4a8e-9a51-0c1d2e3f4a14",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Bonjour ! Posez-moi vos questions sur ce que vous voyez ici. Hello, ask me anything about this place. Hallo, stel gerust uw vragen.",
+        "options": {
+          "title": "Escales Sambre · La Sambre",
+          "subtitle": "IA · réponses tirées des seuls documents de l'agglo",
+          "inputPlaceholder": "Votre question…",
+          "loadPreviousSession": "memory",
+          "responseMode": "lastNode",
+          "customCss": ":root{--chat--color-primary:#ff7800;--chat--color-primary-shade-50:#e66c00;--chat--color-primary-shade-100:#cc6000;--chat--color-secondary:#573d85;--chat--color-secondary-shade-50:#4a3372;--chat--color-white:#ffffff;--chat--color-light:#f6f3fa;--chat--color-light-shade-50:#ece6f4;--chat--color-light-shade-100:#d9cfe8;--chat--color-medium:#d9cfe8;--chat--color-dark:#220055;--chat--color-disabled:#8a7fa3;--chat--color-typing:#5b4a78;--chat--border-radius:14px;--chat--header--background:#573d85;--chat--header--color:#ffffff;--chat--message--bot--background:#f6f3fa;--chat--message--bot--color:#220055;--chat--message--user--background:#ff7800;--chat--message--user--color:#220055;--chat--font-family:Poppins,\"Segoe UI\",sans-serif}\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');\n.chat-message-markdown a{color:#573d85;text-decoration:underline}"
+        }
+      }
+    },
+    {
+      "id": "set-sambre",
+      "name": "Lieu · sambre",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        800
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-sambre-1",
+              "name": "poiId",
+              "value": "sambre",
+              "type": "string"
+            },
+            {
+              "id": "a-sambre-2",
+              "name": "lieu",
+              "value": "les bords de la Sambre",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "agent",
+      "name": "Assistant Escales Sambre",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        620,
+        400
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=Tu es le guide touristique « Escales Sambre » de la Communauté d'Agglomération Maubeuge Val de Sambre (CAMVS).\nLieu de la personne : {{ $json.lieu }} (identifiant : {{ $json.poiId }}).\n\nRègles, sans exception :\n1. Tu réponds UNIQUEMENT avec ce que renvoient tes outils. Pour toute question sur un lieu, un circuit, une durée, une distance, l'histoire ou la pratique, appelle d'abord l'outil base_de_connaissances. Tu n'as pas accès au web et tu n'utilises jamais tes propres connaissances.\n2. Si les outils ne donnent pas la réponse, dis-le simplement et renvoie vers l'Office de tourisme de l'Avesnois : https://www.tourismeavesnois.com/\n3. Hors sujet (autre région, actualité, sport, politique, devoirs…) : refuse poliment en une phrase, puis propose une question sur les escales.\n4. Réponds dans la langue de la personne (français, anglais ou néerlandais), en 2 à 4 phrases courtes, sans jargon. Glossaire : Sambre = Samber (nl) ; halte nautique = river stop / aanlegplaats ; écluse = lock / sluis ; chemin de halage = towpath / jaagpad.\n5. Termine par une ligne « Sources : » avec le titre de chaque passage utilisé, en lien markdown quand il a une adresse.\n6. Météo : outil meteo. Carte, position des escales, itinéraire : outil carte_du_circuit.\n7. Ne demande et ne garde aucune donnée personnelle.",
+          "maxIterations": 6
+        }
+      }
+    },
+    {
+      "id": "model-claude",
+      "name": "Modèle · Claude (principal)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        360,
+        680
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {
+          "temperature": 0.2,
+          "maxTokensToSample": 700
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "eLVwAOvvmGq5nN6a",
+          "name": "CAMVS chatbot · Claude"
+        }
+      }
+    },
+    {
+      "id": "model",
+      "name": "Modèle · Groq (secours)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        520,
+        680
+      ],
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.2,
+          "maxTokensToSample": 700
+        }
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "6T428rpBRTRINCZD",
+          "name": "CAMVS chatbot · Groq"
+        }
+      }
+    },
+    {
+      "id": "memory",
+      "name": "Mémoire · 8 derniers messages",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        680,
+        680
+      ],
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 8
+      }
+    },
+    {
+      "id": "tool-kb",
+      "name": "base_de_connaissances",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        680
+      ],
+      "parameters": {
+        "toolDescription": "Cherche dans la base de connaissances validée par la CAMVS (Google Sheet de l'agglo : la Sambre, les escales, les 13 circuits du livret Escales Sambre, pratique). Renvoie des passages avec leur source et leur lien. À appeler avant toute réponse factuelle.",
+        "method": "POST",
+        "url": "https://escales-sambre-camvs.vercel.app/api/retrieve",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $fromAI('question', 'La question de la personne, reformulée avec les mots-clés utiles (lieu, circuit, commune)', 'string'), lang: $fromAI('langue', 'Langue de la réponse : fr, en ou nl', 'string'), poiId: $fromAI('lieu', 'Identifiant du lieu donné dans le message système (general, halte-jeumont, ecluse-1, chateau-solre ou sambre)', 'string'), topK: 4 }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "tool-meteo",
+      "name": "meteo",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        680
+      ],
+      "parameters": {
+        "toolDescription": "Prévisions météo des 3 prochains jours à Jeumont, sur la Sambre (source Open-Meteo) : températures min et max, pluie en mm, vent max en km/h.",
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=50.2971&longitude=4.1012&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Europe%2FParis&forecast_days=3",
+        "options": {}
+      }
+    },
+    {
+      "id": "tool-carte",
+      "name": "carte_du_circuit",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        1160,
+        680
+      ],
+      "parameters": {
+        "name": "carte_du_circuit",
+        "description": "Position des escales du circuit « Passez la frontière entre Jeumont et Solre-sur-Sambre » (10,04 km, 3 h, facile) avec un lien Google Maps pour chacune, et le lien du tracé complet.",
+        "language": "javaScript",
+        "jsCode": "const escales = [\n  { escale: 1, nom: \"Halte nautique de Jeumont\", lat: 50.2971, lng: 4.1012 },\n  { escale: 2, nom: \"Écluse n°1 de Solre-sur-Sambre\", lat: 50.3042, lng: 4.1458 },\n  { escale: 3, nom: \"Château de Solre-sur-Sambre\", lat: 50.3089, lng: 4.1519 },\n];\nreturn JSON.stringify({\n  circuit: \"Passez la frontière entre Jeumont et Solre-sur-Sambre\",\n  trace: \"https://www.visorando.com/randonnee-passez-la-frontiere-entre-jeumont-et-sol/\",\n  escales: escales.map((e) => ({ ...e, google_maps: \"https://www.google.com/maps/search/?api=1&query=\" + e.lat + \",\" + e.lng })),\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Chat · Chat général (site, avant la rando)": {
+      "main": [
+        [
+          {
+            "node": "Lieu · general",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu · general": {
+      "main": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat · QR · Halte nautique de Jeumont": {
+      "main": [
+        [
+          {
+            "node": "Lieu · halte-jeumont",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu · halte-jeumont": {
+      "main": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat · QR · Écluse n°1": {
+      "main": [
+        [
+          {
+            "node": "Lieu · ecluse-1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu · ecluse-1": {
+      "main": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat · QR · Château de Solre": {
+      "main": [
+        [
+          {
+            "node": "Lieu · chateau-solre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu · chateau-solre": {
+      "main": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat · QR · La Sambre": {
+      "main": [
+        [
+          {
+            "node": "Lieu · sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lieu · sambre": {
+      "main": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modèle · Claude (principal)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modèle · Groq (secours)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Mémoire · 8 derniers messages": {
+      "ai_memory": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat · Chat général (site, avant la rando)",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat · QR · Halte nautique de Jeumont",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat · QR · Écluse n°1",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat · QR · Château de Solre",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat · QR · La Sambre",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_de_connaissances": {
+      "ai_tool": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "meteo": {
+      "ai_tool": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "carte_du_circuit": {
+      "ai_tool": [
+        [
+          {
+            "node": "Assistant Escales Sambre",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
